@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U校园 × iWrite AI 自动化套件 · 项目总览</title>
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111832; --card:#151d38; --card2:#1b2545;
+    --text:#e8ecf8; --muted:#a5b0cc; --line:#2a3558;
+    --accent:#6ea8fe; --accent2:#8b5cf6; --ok:#34d399; --warn:#fbbf24;
+    --radius:16px; --max:1120px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f6f8ff;--bg2:#eef2ff;--card:#ffffff;--card2:#f8faff;--text:#111a33;--muted:#5a6685;--line:#dbe3f5;--accent:#2563eb;--accent2:#7c3aed;}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 20% -10%, rgba(110,168,254,.18), transparent 60%),radial-gradient(900px 500px at 100% 0%, rgba(139,92,246,.16), transparent 55%),var(--bg);color:var(--text);font:16px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:99}
+  .skip:focus{left:0}
+  header{max-width:var(--max);margin:0 auto;padding:64px 24px 24px}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:13px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:18px 0 12px;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:760px;font-size:17px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:600;cursor:pointer;font-size:15px}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:#fff}
+  .btn:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  nav.toc{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%, transparent);border-bottom:1px solid var(--line)}
+  nav.toc .inner{max-width:var(--max);margin:0 auto;display:flex;gap:18px;overflow:auto;padding:12px 24px;font-size:14px;white-space:nowrap}
+  nav.toc a{color:var(--muted)}
+  nav.toc a:hover{color:var(--text)}
+  main{max-width:var(--max);margin:0 auto;padding:8px 24px 80px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px;scroll-margin-top:64px}
+  h2 .num{font-size:13px;font-weight:700;color:var(--accent);background:rgba(110,168,254,.12);border:1px solid rgba(110,168,254,.25);padding:4px 10px;border-radius:999px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{color:var(--muted);margin:8px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px;color:var(--text)}
+  .card p{margin:0;font-size:14px}
+  .tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid rgba(110,168,254,.3);background:rgba(110,168,254,.1);border-radius:999px;padding:2px 8px;margin-right:6px}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--text);font-weight:600;background:var(--card)}
+  td{color:var(--muted)}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:rgba(110,168,254,.1);border:1px solid rgba(110,168,254,.16);padding:1px 6px;border-radius:6px;color:var(--text)}
+  pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.65}
+  pre code{background:none;border:0;padding:0}
+  .tree{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--muted);white-space:pre;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto}
+  .callout{border-left:3px solid var(--warn);background:rgba(251,191,36,.08);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:16px}
+  .callout strong{color:var(--warn)}
+  .flow{display:grid;gap:10px;margin-top:16px}
+  .flow .step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .flow .n{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .flow .step p{margin:2px 0 0;font-size:14px}
+  details.note{margin-top:14px;border:1px dashed var(--line);border-radius:12px;background:rgba(110,168,254,.05)}
+  details.note summary{cursor:pointer;padding:10px 14px;color:var(--muted);font-size:14px}
+  details.note textarea{display:block;width:100%;min-height:88px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--card);color:var(--text);padding:12px 14px;font:inherit;resize:vertical}
+  .note-status{font-size:12px;color:var(--ok);padding:6px 14px 0}
+  footer{max-width:var(--max);margin:0 auto;padding:28px 24px 60px;color:var(--muted);font-size:13px}
+  .kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:12px}
+  @media (max-width:640px){header{padding-top:40px}section{padding:28px 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header>
+  <span class="badge"><span class="dot"></span> unipus-ai-kit · v0.1.0 · 本地浏览器自动化</span>
+  <h1>U校园 × iWrite<br><span class="grad">AI 自动化套件</span></h1>
+  <p class="sub">把课程学习、口语录音、听力作答、iWrite 作文与机评迭代，整理成一套可执行、可维护、可交接的 Python 项目。</p>
+  <div class="actions">
+    <a class="btn primary" href="#quickstart">快速开始</a>
+    <a class="btn" href="#notes">✎ 打开批注</a>
+    <a class="btn" href="architecture.md">架构文档</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <div class="inner">
+    <a href="#overview">01 项目概览</a>
+    <a href="#architecture">02 架构</a>
+    <a href="#workflows">03 两条主流程</a>
+    <a href="#quickstart">04 快速开始</a>
+    <a href="#structure">05 目录结构</a>
+    <a href="#pitfalls">06 关键坑位</a>
+    <a href="#files">07 文件索引</a>
+    <a href="#notes">✎ 批注</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section id="overview">
+    <h2><span class="num">01</span>项目概览</h2>
+    <p>项目源于两条真实跑通的链路：U校园某英语演讲课程62/62 必修全部通过，以及 iWrite B1U6 作文从 86 分迭代到 93 分。所有脚本都通过 CDP 操作本机已登录的 Edge，不碰平台服务端。</p>
+    <div class="grid">
+      <div class="card"><h3>U校园 · 课程学习</h3><p>清单化 62 个必修叶子节点，按题型自动分派：阅读、视频、单选、问答、口语、自评、上传。</p></div>
+      <div class="card"><h3>U校园 · 听力作业</h3><p>音频直链下载 → faster-whisper 转写 → LLM 按转写匹配选项 → 真实鼠标点选提交。</p></div>
+      <div class="card"><h3>iWrite · 写作闭环</h3><p>题目读取 → AI 作文（平实/高阶）→ 提交 → 机评报告 → 按评语迭代，版本全部留档。</p></div>
+      <div class="card"><h3>通用 · 可维护</h3><p>CDP 原生封装、配置与代码分离、doctor 自检、逐步截图、dry-run、进度 JSON。</p></div>
+    </div>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="overview" aria-label="项目概览批注" placeholder="对这一节的想法…"></textarea><div class="note-status" data-status-for="overview"></div></details>
+  </section>
+
+  <section id="architecture">
+    <h2><span class="num">02</span>架构</h2>
+    <p>五层结构，自下而上：CDP 传输 → Page 页面封装 → 平台业务 → AI 智能层 → CLI 入口。</p>
+    <pre><code>CLI (doctor / uc / iwrite)
+   │
+   ├── u_campus.solver ── 题型注册表 ── 各题型 handler
+   ├── iwrite.writer  ── 生成 → 提交 → 读分 → 迭代
+   ├── llm            ── OpenAI 兼容 Chat Completions
+   ├── tts            ── SAPI / edge-tts
+   │
+   └── browser.Page   ── 导航/点击/填表/截图/文件上传/TTS 注入
+          │
+          └── cdp.CDP ── 原生 WebSocket DevTools Protocol
+                 │
+             Edge --remote-debugging-port=9333</code></pre>
+    <table>
+      <thead><tr><th>层</th><th>模块</th><th>职责</th></tr></thead>
+      <tbody>
+        <tr><td>传输</td><td><code>src/unipus_ai/cdp.py</code></td><td>WebSocket CDP 会话、JS 求值、截图</td></tr>
+        <tr><td>页面</td><td><code>src/unipus_ai/browser.py</code></td><td>真实鼠标事件、原生 setter、文件上传、getUserMedia 注入</td></tr>
+        <tr><td>平台</td><td><code>u_campus/</code>、<code>iwrite/</code></td><td>课程清单/solver、iWrite 填写与评分</td></tr>
+        <tr><td>智能</td><td><code>llm.py</code>、<code>prompts.py</code>、<code>tts.py</code></td><td>答题、作文、口语稿、语音合成、ASR</td></tr>
+        <tr><td>入口</td><td><code>cli.py</code>、<code>run.py</code></td><td>命令编排与输出</td></tr>
+      </tbody>
+    </table>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="architecture" aria-label="架构批注" placeholder="对架构的想法…"></textarea><div class="note-status" data-status-for="architecture"></div></details>
+  </section>
+
+  <section id="workflows">
+    <h2><span class="num">03</span>两条主流程</h2>
+    <h3>A. U校园：清单 → 逐题解决 → 进度核对</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><div><strong>生成清单</strong><p><code>uc list --leafmeta</code> 从课程页抓到的 leafmeta.json 生成 manifest.tsv（unit/id/题型/名称/route）。</p></div></div>
+      <div class="step"><div class="n">2</div><div><strong>按题型分派</strong><p>text-learn 滚动；rich-text-read 精读+音频；video 跳末尾；single-choice 走 LLM；oral 走 TTS 注入录音；evaluation 全选 4。</p></div></div>
+      <div class="step"><div class="n">3</div><div><strong>批量执行</strong><p><code>uc run --unit "Unit X"</code>，跳过已完成，题间默认 8 秒防限频。</p></div></div>
+      <div class="step"><div class="n">4</div><div><strong>核对</strong><p><code>uc status</code> 汇总 done/total；每题截图与 progress.json 双重留证。</p></div></div>
+    </div>
+    <h3>B. iWrite：题目 → AI 作文 → 提交 → 看分 → 迭代</h3>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><div><strong>读任务</strong><p><code>iwrite task --task-id</code> 读取题目、字数要求、截止时间。</p></div></div>
+      <div class="step"><div class="n">2</div><div><strong>生成 V1</strong><p>高阶版提示词：学术名词、虚拟倒装、分词后置定语、Point-by-Point 三段式。</p></div></div>
+      <div class="step"><div class="n">3</div><div><strong>提交</strong><p>标题 + 正文 → 保存 → 提交 → ant-modal 确认 → 等「提交成功」。</p></div></div>
+      <div class="step"><div class="n">4</div><div><strong>读分迭代</strong><p>机评 &lt; target 时按评语改写，最多 N 轮；版本写入 <code>output/iwrite/&lt;task&gt;/vN.md</code>。</p></div></div>
+    </div>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="workflows" aria-label="流程批注" placeholder="对流程的想法…"></textarea><div class="note-status" data-status-for="workflows"></div></details>
+  </section>
+
+  <section id="quickstart">
+    <h2><span class="num">04</span>快速开始</h2>
+    <pre><code># 1) 安装
+pip install -r requirements.txt
+
+# 2) 启动可调试 Edge（专用 profile）
+powershell -ExecutionPolicy Bypass -File scripts/start_edge_debug.ps1
+
+# 3) 在打开的 Edge 中登录 uai.unipus.cn / iwrite.unipus.cn
+
+# 4) 配置
+copy config.example.yaml config.yaml
+copy .env.example .env
+# 编辑 .env 填 LLM_API_KEY
+
+# 5) 自检
+python run.py doctor
+
+# 6) 生成清单并执行
+python run.py uc list --leafmeta data/leafmeta.json --out data/manifest.tsv
+python run.py uc solve --leaf leaf-001
+python run.py uc run --unit "Unit X" --required-only
+
+# 7) iWrite
+python run.py iwrite task --task-id TASK_ID
+python run.py iwrite write --task-id TASK_ID --topic "Continuing to Study or Going to Work" --words 150 --level advanced</code></pre>
+    <div class="callout"><strong>提示：</strong>没有安装包时统一用 <code>python run.py …</code>；也可以 <code>pip install -e .</code> 后直接 <code>unipus-ai …</code>。</div>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="quickstart" aria-label="快速开始批注" placeholder="对快速开始的想法…"></textarea><div class="note-status" data-status-for="quickstart"></div></details>
+  </section>
+
+  <section id="structure">
+    <h2><span class="num">05</span>目录结构</h2>
+    <div class="tree">unipus-ai-kit/
+├── README.md
+├── requirements.txt / pyproject.toml
+├── config.example.yaml / .env.example
+├── run.py
+├── src/unipus_ai/
+│   ├── cdp.py            # 原生 CDP
+│   ├── browser.py        # Page 封装
+│   ├── config.py         # YAML + .env
+│   ├── llm.py            # LLM 客户端
+│   ├── prompts.py        # 提示词模板
+│   ├── tts.py            # SAPI / edge-tts
+│   ├── u_campus/
+│   │   ├── client.py     # 页面操作
+│   │   ├── course.py     # leaf/manifest/进度
+│   │   ├── solver.py     # 题型注册表
+│   │   └── listening.py  # ASR + 选项匹配
+│   ├── iwrite/
+│   │   ├── client.py     # 填写/提交/评分
+│   │   └── writer.py     # 生成-迭代
+│   └── cli.py
+├── scripts/
+│   ├── start_edge_debug.ps1
+│   ├── login_unipus.py
+│   └── build_manifest.py
+├── docs/                  # 架构/流程/题型/排障/安全
+├── data/                  # manifest/progress（运行时）
+└── output/                # 截图/作文版本（运行时）</div>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="structure" aria-label="目录结构批注" placeholder="对目录结构的想法…"></textarea><div class="note-status" data-status-for="structure"></div></details>
+  </section>
+
+  <section id="pitfalls">
+    <h2><span class="num">06</span>关键坑位</h2>
+    <table>
+      <thead><tr><th>坑</th><th>表现</th><th>解决</th></tr></thead>
+      <tbody>
+        <tr><td>React 受控组件</td><td>填了 textarea 但页面不认</td><td>原生 value setter + input/change 事件</td></tr>
+        <tr><td>后台标签页节流</td><td>视频/音频不动</td><td><code>Emulation.setFocusEmulationEnabled(true)</code></td></tr>
+        <tr><td>自评题</td><td>点了没反应</td><td><code>Input.dispatchMouseEvent</code> 真实鼠标</td></tr>
+        <tr><td>录音</td><td>拿不到麦克风/没分</td><td>接管 <code>getUserMedia</code>，TTS 音频当输入，点两次录音</td></tr>
+        <tr><td>限频</td><td>「操作过于频繁」</td><td>题间 8 秒，失败等 2–5 分钟</td></tr>
+        <tr><td>iWrite 弹窗</td><td>提交没反应</td><td>ant-modal 再点「确定」，轮询「提交成功」</td></tr>
+      </tbody>
+    </table>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="pitfalls" aria-label="坑位批注" placeholder="补充坑位…"></textarea><div class="note-status" data-status-for="pitfalls"></div></details>
+  </section>
+
+  <section id="files">
+    <h2><span class="num">07</span>文件索引</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="../README.md">README.md</a></h3><p>项目总览、快速开始、实测记录。</p></div>
+      <div class="card"><h3><a href="architecture.md">docs/architecture.md</a></h3><p>五层架构、页面模型、扩展点。</p></div>
+      <div class="card"><h3><a href="u-campus-workflow.md">docs/u-campus-workflow.md</a></h3><p>U校园完整操作手册与实测经验。</p></div>
+      <div class="card"><h3><a href="iwrite-workflow.md">docs/iwrite-workflow.md</a></h3><p>iWrite 写作、评分、迭代策略。</p></div>
+      <div class="card"><h3><a href="task-types.md">docs/task-types.md</a></h3><p>题型识别特征与选择器维护。</p></div>
+      <div class="card"><h3><a href="troubleshooting.md">docs/troubleshooting.md</a></h3><p>常见故障处理。</p></div>
+    </div>
+    <details class="note"><summary>✎ 本节批注</summary><textarea data-note-id="files" aria-label="文件索引批注" placeholder="对文件组织的想法…"></textarea><div class="note-status" data-status-for="files"></div></details>
+  </section>
+
+  <section id="notes">
+    <h2><span class="num">✎</span>全局批注</h2>
+    <p>这里的批注保存在本机浏览器 localStorage，不会上传。顶部「打开批注」与这里两个入口都可以进入；每节正文下也有独立批注框。</p>
+    <details class="note" open><summary>✎ 全局笔记（自动保存）</summary><textarea data-note-id="__global__" aria-label="全局批注" placeholder="写整体想法、待办、交接备注…" style="min-height:140px"></textarea><div class="note-status" data-status-for="__global__"></div></details>
+    <p style="font-size:13px">快捷键：<span class="kbd">Ctrl</span> + <span class="kbd">S</span> 立即保存当前焦点批注。</p>
+  </section>
+</main>
+
+<footer>
+  unipus-ai-kit · 本地浏览器自动化 · 仅操作当前登录账号页面 · 账号密码不进入项目文件
+</footer>
+
+<script>
+(function () {
+  var DOC = "unipus-ai-kit-overview";
+  var globalKey = "mynote:" + DOC;
+  function secKey(id) { return "mynote:sec:" + DOC + ":" + id; }
+  function keyFor(id) { return id === "__global__" ? globalKey : secKey(id); }
+
+  document.querySelectorAll("textarea[data-note-id]").forEach(function (ta) {
+    var id = ta.getAttribute("data-note-id");
+    var saved = "";
+    try { saved = localStorage.getItem(keyFor(id)) || ""; } catch (e) {}
+    if (saved) ta.value = saved;
+
+    var status = document.querySelector('[data-status-for="' + id + '"]');
+    var timer = null;
+    function save() {
+      try {
+        localStorage.setItem(keyFor(id), ta.value);
+        if (status) status.textContent = "已保存 " + new Date().toLocaleTimeString();
+      } catch (e) {
+        if (status) status.textContent = "保存失败：" + e.message;
+      }
+    }
+    ta.addEventListener("input", function () {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(save, 400);
+    });
+    ta.addEventListener("blur", save);
+    ta.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault(); save();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

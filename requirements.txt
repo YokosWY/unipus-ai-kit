@@ -1,0 +1,14 @@
+# 核心（必需）
+websocket-client>=1.6.0
+PyYAML>=6.0
+
+# 可选：从 Edge 本地配置解密登录信息（scripts/login_unipus.py）
+cryptography>=41.0
+selenium>=4.0
+
+# 可选：edge-tts 语音合成（默认使用 Windows SAPI，不需要本项）
+edge-tts>=6.1.0
+
+# 可选：听力题 ASR（faster-whisper）
+faster-whisper>=1.0.0
+numpy>=1.24

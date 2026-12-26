@@ -1,0 +1,55 @@
+# unipus-ai-kit 配置模板
+# 复制为 config.yaml 后修改；不要在本文件写真实密码。
+
+browser:
+  cdp_port: 9333
+  # 可调试 Edge 的专用 profile（start_edge_debug.ps1 使用同一路径）
+  profile_dir: "D:/edge-cdp/User Data"
+  # 页面匹配关键字
+  pages:
+    u_campus: "uai.unipus.cn"
+    u_content: "ucontent.unipus.cn"
+    iwrite: "iwrite.unipus.cn"
+
+llm:
+  # 任何 OpenAI 兼容端点：OpenAI / DeepSeek / 本地 Ollama / 公司网关
+  base_url: "https://api.openai.com/v1"
+  model: "gpt-4o-mini"
+  api_key_env: "LLM_API_KEY"
+  temperature: 0.7
+  max_tokens: 2048
+  timeout_seconds: 120
+
+tts:
+  engine: "sapi"            # sapi | edge
+  voice: "Microsoft Zira Desktop"
+  edge_voice: "en-US-AriaNeural"
+  rate: 0
+
+u_campus:
+  # ucontent 课程 key（从课程页 URL 的 #/ 后第一段获取）
+  course_key: "course-v2:YOUR_COURSE_KEY"
+  manifest: "data/manifest.tsv"
+  leafmeta: "data/leafmeta.json"
+  progress: "data/progress.json"
+  required_only: true
+  dry_run: false
+  # 每次提交之间的最小间隔（秒），防「操作过于频繁」
+  rate_limit_seconds: 8
+  # 每题执行后截图
+  screenshot: true
+  screenshot_dir: "output/screens"
+
+iwrite:
+  # 学生 uid（从任务 URL 的 uid 参数获取）
+  uid: ""
+  task_url_template: "https://iwrite.unipus.cn/student/daily/write?taskId={task_id}&uid={uid}"
+  max_attempts: 3
+  target_score: 92
+  default_words: 150
+  default_level: "advanced"   # plain | advanced
+  output_dir: "output/iwrite"
+
+paths:
+  data_dir: "data"
+  output_dir: "output"

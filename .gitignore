@@ -1,0 +1,16 @@
+.env
+config.yaml
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+data/*.json
+data/*.tsv
+data/pages/
+data/audio/
+!data/.gitkeep
+output/
+*.log
+*.png
+!docs/*.png
